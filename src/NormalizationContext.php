@@ -15,7 +15,7 @@ class NormalizationContext
     public function __construct(
         CoreNormalizer $coreNormalizer,
         array $includedFields = [],
-        string $normalizationGroup = null
+        ?string $normalizationGroup = null
     ) {
         $this->coreNormalizer = $coreNormalizer;
         $this->setIncludedFields($includedFields);
@@ -47,7 +47,7 @@ class NormalizationContext
         return $this->normalizationGroup;
     }
 
-    public function normalize($data, string $fieldName, string $type = null)
+    public function normalize($data, string $fieldName, ?string $type = null)
     {
         if (!$this->isFieldIncluded($fieldName) && !$this->isArrayItem($fieldName)) {
             return null;

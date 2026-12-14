@@ -29,36 +29,36 @@ class GroupedNormalizerRegistryProvider implements NormalizerRegistryProviderInt
         $this->simpleRegistriesByGroup = [];
     }
 
-    public function addTypeAwareNormalizer(TypeAwareInterface $normalizer, string $normalizationGroup = null)
+    public function addTypeAwareNormalizer(TypeAwareInterface $normalizer, ?string $normalizationGroup = null)
     {
         $this->resolveRegistry($normalizationGroup)->addTypeAwareNormalizer($normalizer);
     }
 
     public function addNormalizer(
         NormalizerInterface $normalizer,
-        string $type = null,
-        string $normalizationGroup = null
+        ?string $type = null,
+        ?string $normalizationGroup = null
     ) {
         $this->resolveRegistry($normalizationGroup)->addNormalizer($normalizer, $type);
     }
 
     public function addObjectDenormalizer(
         ObjectDenormalizerInterface $denormalizer,
-        string $type = null,
-        string $normalizationGroup = null
+        ?string $type = null,
+        ?string $normalizationGroup = null
     ) {
         $this->resolveRegistry($normalizationGroup)->addObjectDenormalizer($denormalizer, $type);
     }
 
     public function addMixedTypeDenormalizer(
         MixedTypeDenormalizerInterface $denormalizer,
-        string $type = null,
-        string $normalizationGroup = null
+        ?string $type = null,
+        ?string $normalizationGroup = null
     ) {
         $this->resolveRegistry($normalizationGroup)->addMixedTypeDenormalizer($denormalizer, $type);
     }
 
-    private function resolveRegistry(string $normalizationGroup = null): SimpleNormalizerRegistry
+    private function resolveRegistry(?string $normalizationGroup = null): SimpleNormalizerRegistry
     {
         if ($normalizationGroup === null) {
             return $this->defaultRegistry;
@@ -81,7 +81,7 @@ class GroupedNormalizerRegistryProvider implements NormalizerRegistryProviderInt
     }
 
     public function getNormalizerRegistryForNormalizationGroup(
-        string $normalizationGroup
+        ?string $normalizationGroup
         = null
     ): NormalizerRegistryInterface {
         if ($normalizationGroup === null || !isset($this->registriesByGroup[$normalizationGroup])) {

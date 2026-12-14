@@ -19,7 +19,7 @@ class CoreNormalizer
         $this->dataFilter = $dataFilter;
     }
 
-    public function normalize($data, string $type = null, NormalizationContext $context = null)
+    public function normalize($data, ?string $type = null, ?NormalizationContext $context = null)
     {
         if ($data === null) {
             return null;

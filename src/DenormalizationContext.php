@@ -8,7 +8,7 @@ class DenormalizationContext
     private $coreDenormalizer;
     private $normalizationGroup;
 
-    public function __construct(CoreDenormalizer $coreDenormalizer, string $normalizationGroup = null)
+    public function __construct(CoreDenormalizer $coreDenormalizer, ?string $normalizationGroup = null)
     {
         $this->coreDenormalizer = $coreDenormalizer;
         $this->normalizationGroup = $normalizationGroup;

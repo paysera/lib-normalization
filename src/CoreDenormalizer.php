@@ -17,7 +17,7 @@ class CoreDenormalizer
         $this->registryProvider = $registryProvider;
     }
 
-    public function denormalize($data, string $type, DenormalizationContext $context = null)
+    public function denormalize($data, string $type, ?DenormalizationContext $context = null)
     {
         if ($data === null) {
             return null;

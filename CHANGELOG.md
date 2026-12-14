@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0]
+### Changed
+- Nullable parameters are declared with an explicit `?Type`, so PHP 8.4 no longer reports "Implicitly marking parameter as nullable is deprecated" when the library is loaded
+
+### Removed
+- Support for PHP 7.0, as explicit nullable types need PHP 7.1
+
 ## [1.3.1]
 ### Changed
 - Fixed handling the `date_get_last_errors` function returning `false` since PHP 8.2 when no errors occurred
@@ -54,3 +61,4 @@ If this is called, elements with `null` values will be removed from currently no
 
 [1.0.0]: https://github.com/paysera/lib-normalization/compare/0.1.3...1.0.0
 [1.1.0]: https://github.com/paysera/lib-normalization/compare/1.0.0...1.1.0
+[1.4.0]: https://github.com/paysera/lib-normalization/compare/1.3.1...1.4.0

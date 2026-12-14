@@ -63,7 +63,7 @@ class SimpleNormalizerRegistry implements NormalizerRegistryInterface
         }
     }
 
-    public function addNormalizer(NormalizerInterface $normalizer, string $type = null)
+    public function addNormalizer(NormalizerInterface $normalizer, ?string $type = null)
     {
         $type = $type ?? $this->resolveType($normalizer);
         if (isset($this->normalizers[$type])) {
@@ -74,7 +74,7 @@ class SimpleNormalizerRegistry implements NormalizerRegistryInterface
         $this->normalizers[$type] = $normalizer;
     }
 
-    public function addObjectDenormalizer(ObjectDenormalizerInterface $denormalizer, string $type = null)
+    public function addObjectDenormalizer(ObjectDenormalizerInterface $denormalizer, ?string $type = null)
     {
         $type = $type ?? $this->resolveType($denormalizer);
         if (isset($this->objectDenormalizers[$type]) || isset($this->mixedTypeDenormalizers[$type])) {
@@ -85,7 +85,7 @@ class SimpleNormalizerRegistry implements NormalizerRegistryInterface
         $this->objectDenormalizers[$type] = $denormalizer;
     }
 
-    public function addMixedTypeDenormalizer(MixedTypeDenormalizerInterface $denormalizer, string $type = null)
+    public function addMixedTypeDenormalizer(MixedTypeDenormalizerInterface $denormalizer, ?string $type = null)
     {
         $type = $type ?? $this->resolveType($denormalizer);
         if (isset($this->objectDenormalizers[$type]) || isset($this->mixedTypeDenormalizers[$type])) {
